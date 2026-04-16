@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Searches</title>
+</head>
+
+<body>
+    <!-- Creating in-page search (like Ctrl + F feature) 
+    
+    How it works
+    Input: Get the string from the search box as the user
+    
+    Select Targets: Grab all the elements you want to search through (e.g., all <p> tags).
+
+    Loop & Compare: Loop through each element and check if its textContent includes the search string.
+
+    Toggle Visibility: * If it matches: Show the element.
+
+    If it doesn't match: Hide the element (using CSS display: none). -->
+
+    <input type="text" id="searchInput" placeholder="🔍Search...">
+    <button onclick="Searches()">Search 🔍</button>
+    <ul class="ListItem">
+        <li>Apple</li>
+        <li>Banana</li>
+        <li>Strawberry</li>
+    </ul>
+
+
+    <script>
+        const searchInput = document.getElementById('searchInput');
+        const items = document.querySelectorAll('.ListItem li');
+
+        function Searches() {
+            const term = searchInput.value.toLowerCase(); // Convert User text to lowercase for easier matching
+
+            items.forEach(item => {
+                const text = item.textContent.toLowerCase();
+
+                // Check if the search term exists inside the item text
+                if (text.includes(term)) {
+                    item.style.display = "block";  // Show it
+                } else {
+                    item.style.display = "none";   // Hide it
+                }
+            });
+        }
+       
+    </script>
+</body>
+</html>
